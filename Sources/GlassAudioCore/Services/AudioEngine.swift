@@ -6,7 +6,6 @@ public enum AudioEngineCapability: String, Codable, Hashable, Sendable, CaseIter
     case perAppVolume
     case builtInRecording
     case externalCaptureDevice
-    case appIntents
 }
 
 public struct AudioEngineStatus: Codable, Hashable, Sendable {
@@ -32,12 +31,6 @@ public struct AudioEngineStatus: Codable, Hashable, Sendable {
 public protocol AudioEngine: AnyObject {
     var status: AudioEngineStatus { get }
 
-    func start() async throws -> [AudioSource]
-    func refreshSources() async throws -> [AudioSource]
-    func apply(settings: SourceMixSettings, to source: AudioSource) async throws
-    func switchProfile(_ profile: MixProfile) async throws
-    func startRecording(_ session: RecordingSession) async throws -> RecordingSession
-    func stopRecording(_ session: RecordingSession) async throws -> RecordingSession
-    func installCaptureDevice() async throws -> CaptureDeviceState
-    func uninstallCaptureDevice() async throws -> CaptureDeviceState
+    func start() async throws
+    func refresh() async throws
 }

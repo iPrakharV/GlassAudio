@@ -70,7 +70,7 @@ import Testing
 @MainActor
 @Test func storeRefreshesOutputVolumeMetadata() async {
     let output = FakeOutputVolume(deviceName: "Studio Display", volume: 0.42)
-    let store = GlassAudioStore(engine: ProcessTapAudioEngine(sources: []), outputVolume: output)
+    let store = GlassAudioStore(engine: MenuBarAudioEngine(), outputVolume: output)
 
     await store.start()
 
@@ -87,7 +87,7 @@ import Testing
         volume: 0.5,
         readError: SystemOutputVolumeError.volumeUnavailable
     )
-    let store = GlassAudioStore(engine: ProcessTapAudioEngine(sources: []), outputVolume: output)
+    let store = GlassAudioStore(engine: MenuBarAudioEngine(), outputVolume: output)
 
     await store.start()
 
@@ -98,7 +98,7 @@ import Testing
 @MainActor
 @Test func storeWritesOutputVolumeThroughController() async {
     let output = FakeOutputVolume(deviceName: "MacBook Speakers", volume: 0.25)
-    let store = GlassAudioStore(engine: ProcessTapAudioEngine(sources: []), outputVolume: output)
+    let store = GlassAudioStore(engine: MenuBarAudioEngine(), outputVolume: output)
 
     await store.start()
     store.setSystemOutputVolume(0.8)
