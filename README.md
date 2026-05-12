@@ -11,7 +11,7 @@ The current build is intentionally small: Mac output volume is live. Per-app mix
 - Core domain models: `AudioSource`, `MixProfile`, `DuckingRule`, `RecordingSession`, and `CaptureDeviceState`.
 - C++ DSP core exposed through a C ABI for gain, pan, and limiter operations.
 - Real master output volume control through Core Audio.
-- Backend boundary for future process taps, per-app mixing, recording, and external capture.
+- Core models and DSP utilities for future process taps, per-app mixing, recording, and external capture.
 - Unit tests for DSP, ducking, persistence, process identity, and ring-buffer behavior.
 
 ## Build And Run
