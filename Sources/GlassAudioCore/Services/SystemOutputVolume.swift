@@ -1,6 +1,12 @@
 import CoreAudio
 import Foundation
 
+public protocol OutputVolumeControlling: Sendable {
+    func currentDeviceName() throws -> String
+    func currentVolume() throws -> Double
+    func setVolume(_ volume: Double) throws
+}
+
 public enum SystemOutputVolumeError: LocalizedError, Sendable {
     case noDefaultOutputDevice
     case volumeUnavailable
@@ -18,8 +24,30 @@ public enum SystemOutputVolumeError: LocalizedError, Sendable {
     }
 }
 
-public struct SystemOutputVolume: Sendable {
+public struct SystemOutputVolume: OutputVolumeControlling {
     public init() {}
+
+    public func currentDeviceName() throws -> String {
+        let deviceID = try defaultOutputDeviceID()
+        var address = AudioObjectPropertyAddress(
+            mSelector: kAudioObjectPropertyName,
+            mScope: kAudioObjectPropertyScopeGlobal,
+            mElement: kAudioObjectPropertyElementMain
+        )
+
+        guard AudioObjectHasProperty(deviceID, &address) else {
+            return "Mac Output"
+        }
+
+        var name: Unmanaged<CFString>?
+        var size = UInt32(MemoryLayout<Unmanaged<CFString>?>.size)
+        let status = AudioObjectGetPropertyData(deviceID, &address, 0, nil, &size, &name)
+        guard status == noErr else {
+            throw SystemOutputVolumeError.coreAudio(status)
+        }
+
+        return name?.takeRetainedValue() as String? ?? "Mac Output"
+    }
 
     public func currentVolume() throws -> Double {
         let deviceID = try defaultOutputDeviceID()

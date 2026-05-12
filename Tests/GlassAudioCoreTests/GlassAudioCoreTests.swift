@@ -66,3 +66,83 @@ import Testing
     #expect(ring.read(count: 4) == [3, 4, 5, 6])
     #expect(ring.readableSamples == 0)
 }
+
+@MainActor
+@Test func storeRefreshesOutputVolumeMetadata() async {
+    let output = FakeOutputVolume(deviceName: "Studio Display", volume: 0.42)
+    let store = GlassAudioStore(engine: ProcessTapAudioEngine(sources: []), outputVolume: output)
+
+    await store.start()
+
+    #expect(store.systemOutputDeviceName == "Studio Display")
+    #expect(store.systemOutputVolume == 0.42)
+    #expect(store.isSystemOutputVolumeAvailable)
+    #expect(store.systemOutputVolumeError == nil)
+}
+
+@MainActor
+@Test func storeDisablesOutputVolumeWhenCoreAudioFails() async {
+    let output = FakeOutputVolume(
+        deviceName: "Unavailable Output",
+        volume: 0.5,
+        readError: SystemOutputVolumeError.volumeUnavailable
+    )
+    let store = GlassAudioStore(engine: ProcessTapAudioEngine(sources: []), outputVolume: output)
+
+    await store.start()
+
+    #expect(!store.isSystemOutputVolumeAvailable)
+    #expect(store.systemOutputVolumeError == "The default output device does not expose a writable master volume.")
+}
+
+@MainActor
+@Test func storeWritesOutputVolumeThroughController() async {
+    let output = FakeOutputVolume(deviceName: "MacBook Speakers", volume: 0.25)
+    let store = GlassAudioStore(engine: ProcessTapAudioEngine(sources: []), outputVolume: output)
+
+    await store.start()
+    store.setSystemOutputVolume(0.8)
+
+    #expect(output.writtenVolumes == [0.8])
+    #expect(store.systemOutputVolume == 0.8)
+    #expect(store.isSystemOutputVolumeAvailable)
+}
+
+final class FakeOutputVolume: @unchecked Sendable, OutputVolumeControlling {
+    let deviceName: String
+    var volume: Double
+    var writtenVolumes: [Double] = []
+    var readError: (any Error)?
+    var writeError: (any Error)?
+
+    init(
+        deviceName: String,
+        volume: Double,
+        readError: (any Error)? = nil,
+        writeError: (any Error)? = nil
+    ) {
+        self.deviceName = deviceName
+        self.volume = volume
+        self.readError = readError
+        self.writeError = writeError
+    }
+
+    func currentDeviceName() throws -> String {
+        deviceName
+    }
+
+    func currentVolume() throws -> Double {
+        if let readError {
+            throw readError
+        }
+        return volume
+    }
+
+    func setVolume(_ volume: Double) throws {
+        if let writeError {
+            throw writeError
+        }
+        self.volume = volume
+        writtenVolumes.append(volume)
+    }
+}
