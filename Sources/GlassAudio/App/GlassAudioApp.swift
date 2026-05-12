@@ -22,7 +22,6 @@ struct GlassAudioApp: App {
             MenuBarPanel(store: store)
                 .frame(width: 380)
                 .task {
-                    IntentRuntime.shared.register(store: store)
                     await store.start()
                 }
         }

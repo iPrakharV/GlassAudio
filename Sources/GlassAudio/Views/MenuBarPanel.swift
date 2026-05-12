@@ -22,8 +22,6 @@ struct MenuBarPanel: View {
             Divider()
 
             HStack {
-                RecordingButton(store: store)
-
                 Button {
                     Task { await store.refresh() }
                 } label: {
@@ -79,7 +77,7 @@ private struct BackendNotice: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 10) {
-            Image(systemName: "wrench.and.screwdriver")
+            Image(systemName: "info.circle")
                 .foregroundStyle(.secondary)
             Text(message)
                 .font(.callout)

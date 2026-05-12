@@ -2,7 +2,7 @@
 
 GlassAudio has three layers:
 
-1. UI and automation: SwiftUI, AppKit, and App Intents.
+1. UI: SwiftUI and AppKit menu bar surfaces.
 2. Control plane: Swift models, process identity matching, recording sessions, profile state, and install state.
 3. Real-time plane: C++ DSP and a single-producer/single-consumer PCM buffer contract.
 

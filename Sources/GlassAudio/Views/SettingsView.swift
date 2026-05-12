@@ -19,16 +19,8 @@ struct SettingsView: View {
             }
 
             Section("Capture Device") {
-                Text(PermissionGuide.virtualDeviceInstall)
+                Text("External capture is planned, but not installed by this build.")
                     .foregroundStyle(.secondary)
-                HStack {
-                    Button("Install") {
-                        Task { await store.installCaptureDevice() }
-                    }
-                    Button("Remove") {
-                        Task { await store.uninstallCaptureDevice() }
-                    }
-                }
             }
         }
         .formStyle(.grouped)
