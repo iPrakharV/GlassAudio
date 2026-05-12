@@ -1,6 +1,7 @@
 import Foundation
 
 public enum AudioEngineCapability: String, Codable, Hashable, Sendable, CaseIterable {
+    case masterOutputVolume
     case processTaps
     case perAppVolume
     case builtInRecording

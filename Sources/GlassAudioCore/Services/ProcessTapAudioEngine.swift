@@ -4,9 +4,9 @@ import Foundation
 public final class ProcessTapAudioEngine: AudioEngine {
     public private(set) var status = AudioEngineStatus(
         isRunning: false,
-        backendName: "Core Audio Process Taps",
-        capabilities: [.processTaps, .builtInRecording, .externalCaptureDevice, .appIntents],
-        message: "Menu bar shell online. Per-app audio control still needs the virtual mixer backend."
+        backendName: "Core Audio Output",
+        capabilities: [.masterOutputVolume],
+        message: "Mac output volume is live. Per-app mixing is not connected yet."
     )
 
     private var sources: [AudioSource]
@@ -18,7 +18,7 @@ public final class ProcessTapAudioEngine: AudioEngine {
 
     public func start() async throws -> [AudioSource] {
         status.isRunning = true
-        status.message = "System output volume is live. Per-app sliders are disabled until the virtual mixer backend is implemented."
+        status.message = "Mac output volume is live. Per-app mixing is not connected yet."
         return sources
     }
 
