@@ -51,7 +51,8 @@ private struct OutputVolumeControl: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Label("Mac Output", systemImage: "speaker.wave.2")
+                Label(store.systemOutputDeviceName, systemImage: "speaker.wave.2")
+                    .lineLimit(1)
                 Spacer()
                 Text("\(Int((store.systemOutputVolume * 100).rounded()))%")
                     .font(.caption)
@@ -66,6 +67,14 @@ private struct OutputVolumeControl: View {
                 ),
                 in: 0...1
             )
+            .disabled(!store.isSystemOutputVolumeAvailable)
+
+            if let error = store.systemOutputVolumeError {
+                Text(error)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
         .padding(10)
         .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 12, style: .continuous))

@@ -12,14 +12,17 @@ public final class GlassAudioStore {
     public private(set) var engineStatus: AudioEngineStatus
     public private(set) var duckingDecision = DuckingDecision(shouldDuck: false, gain: 1)
     public private(set) var systemOutputVolume: Double = 0.5
+    public private(set) var systemOutputDeviceName: String = "Mac Output"
+    public private(set) var isSystemOutputVolumeAvailable = true
+    public private(set) var systemOutputVolumeError: String?
     public var isDuckingEnabled = true
 
     @ObservationIgnored
     private let engine: AudioEngine
     @ObservationIgnored
-    private let outputVolume: SystemOutputVolume
+    private let outputVolume: any OutputVolumeControlling
 
-    public init(engine: AudioEngine = ProcessTapAudioEngine(), outputVolume: SystemOutputVolume = SystemOutputVolume()) {
+    public init(engine: AudioEngine = ProcessTapAudioEngine(), outputVolume: any OutputVolumeControlling = SystemOutputVolume()) {
         let defaultProfiles = MixProfile.defaults
         self.engine = engine
         self.outputVolume = outputVolume
@@ -76,8 +79,13 @@ public final class GlassAudioStore {
 
     public func refreshSystemOutputVolume() {
         do {
+            systemOutputDeviceName = try outputVolume.currentDeviceName()
             systemOutputVolume = try outputVolume.currentVolume()
+            isSystemOutputVolumeAvailable = true
+            systemOutputVolumeError = nil
         } catch {
+            isSystemOutputVolumeAvailable = false
+            systemOutputVolumeError = error.localizedDescription
             engineStatus.message = error.localizedDescription
         }
     }
@@ -87,7 +95,12 @@ public final class GlassAudioStore {
         systemOutputVolume = clamped
         do {
             try outputVolume.setVolume(clamped)
+            systemOutputVolume = try outputVolume.currentVolume()
+            isSystemOutputVolumeAvailable = true
+            systemOutputVolumeError = nil
         } catch {
+            isSystemOutputVolumeAvailable = false
+            systemOutputVolumeError = error.localizedDescription
             engineStatus.message = error.localizedDescription
         }
     }
