@@ -40,3 +40,7 @@ The menu bar utility can control the Mac's default output volume. Real per-app v
 - Implement the virtual mixer path required for real per-app volume control.
 - Build the optional `GlassAudio Capture` input device for external recorders.
 - Add signed and notarized public release artifacts.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for local checks and engineering rules.
