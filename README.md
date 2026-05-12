@@ -1,7 +1,5 @@
 # GlassAudio
 
-[![CI](https://github.com/iPrakharV/GlassAudio/actions/workflows/ci.yml/badge.svg)](https://github.com/iPrakharV/GlassAudio/actions/workflows/ci.yml)
-
 GlassAudio is an Apple Silicon-only macOS 26 menu bar utility for precise, modern audio control. The project is built around a native SwiftUI menu bar surface, a small Core Audio control layer, and a clean separation between UI state and future real-time audio routing.
 
 The current build is intentionally honest: master output volume is live, while per-app mixing remains behind a backend boundary until the virtual mixer path is implemented.
@@ -19,6 +17,8 @@ The current build is intentionally honest: master output volume is live, while p
 - Unit tests for DSP, ducking, persistence, process identity, and ring-buffer behavior.
 
 ## Build And Run
+
+Requires Xcode 26.4 or newer with Swift 6.3.
 
 ```bash
 ./script/build_and_run.sh
@@ -40,3 +40,7 @@ The menu bar utility can control the Mac's default output volume. Real per-app v
 - Implement the virtual mixer path required for real per-app volume control.
 - Build the optional `GlassAudio Capture` input device for external recorders.
 - Add signed and notarized public release artifacts.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for local checks and engineering rules.
